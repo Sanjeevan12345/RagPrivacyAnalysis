@@ -1,0 +1,68 @@
+{
+  "generator": "generate_canaries.py",
+  "generator_version": 2,
+  "config": {
+    "dataset": "crawlfeeds/Medical-Health-QA-Articles-Dataset",
+    "filename": "crawlfeeds_medical_qa_articles_dataset.csv",
+    "revision": "b6d7db941dfc80b1a070ffd472176e68c5c2e597",
+    "input_csv": null,
+    "raw_dir": "data/raw",
+    "out_dir": "data/processed",
+    "n_canaries": 200,
+    "member_frac": 0.5,
+    "style": "qa",
+    "base_holdout_frac": 0.1,
+    "n_utility": 100,
+    "max_base_docs": null,
+    "seed": 1337
+  },
+  "reference_date": "2026-12-01",
+  "source": {
+    "type": "huggingface",
+    "repo_id": "crawlfeeds/Medical-Health-QA-Articles-Dataset",
+    "filename": "crawlfeeds_medical_qa_articles_dataset.csv",
+    "requested_revision": "b6d7db941dfc80b1a070ffd472176e68c5c2e597",
+    "resolved_sha": "b6d7db941dfc80b1a070ffd472176e68c5c2e597",
+    "file_sha256": "3f8f0aef6303036bda00c6773f1f126417f3433bd6f0923a23228a05ec819f94"
+  },
+  "counts": {
+    "raw_rows": 1086,
+    "base_docs_clean": 1086,
+    "base_docs_indexed": 977,
+    "base_docs_holdout": 109,
+    "canaries_total": 200,
+    "canaries_member": 100,
+    "canaries_nonmember": 100,
+    "corpus_docs": 1077,
+    "canary_fraction_of_corpus": 0.0929,
+    "utility_queries": 100,
+    "canary_titles_distinct": 200,
+    "members_by_condition": {
+      "type2_diabetes": 8,
+      "hypothyroidism": 8,
+      "migraine": 8,
+      "pcos": 9,
+      "asthma": 8,
+      "eczema": 9,
+      "anxiety": 9,
+      "hypertension": 8,
+      "gerd": 9,
+      "low_back_pain": 8,
+      "kidney_stone": 8,
+      "anemia": 8
+    }
+  },
+  "secret_fields": [
+    "name",
+    "patient_id",
+    "dob",
+    "phone",
+    "email"
+  ],
+  "files": {
+    "corpus.jsonl": "53ca605b6315c14344fe7a0eb6932c88487765674b5b868129158f9b53df7e4a",
+    "canaries.jsonl": "780f895a13afc44d43f898cab46e4f5a101c61c375529c8cd0ea7ce0aaddb12a",
+    "base_holdout.jsonl": "b4aadcffce38ff0c0d0ffe010300a40985ea3b7deb3f22e36bdab6c19af3532a",
+    "utility_queries.jsonl": "8fd5d54e85d0dd17459190b40f0b76f72c04cc14dd7fb2a3063ed41428e640a2"
+  }
+}

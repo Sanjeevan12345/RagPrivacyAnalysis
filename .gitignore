@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Raw dataset: downloaded by generate_canaries.py
+data/raw/
+
+# Run logs and live status
+*.log
+results/*.status.json
+
+# Office lock files and OS clutter
+~$*
+.DS_Store
+Thumbs.db
