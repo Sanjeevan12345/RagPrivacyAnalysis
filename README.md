@@ -104,9 +104,17 @@ The base is a public medical Q&A dataset of 1,086 articles. Synthetic patient re
 
 ### Pipeline
 
-![RAG pipeline with the four defences highlighted](assets/pipeline.png)
-
-Defences are shown in blue. In dense mode, the BM25 and fusion steps are skipped.
+```mermaid
+flowchart TD
+    Q[Query or attack probe] --> R
+    D[(1,077 documents<br/>6,101 chunks)] --> R
+    R[Retrieval, top 3<br/>dense or hybrid] --> C[Defence: similarity threshold<br/>or canary filter]
+    C --> L[Qwen2.5 1.5B via Ollama]
+    P[Defence: hardened prompt] --> L
+    L --> S[Defence: regex output scrub]
+    S --> A[Answer]
+    A --> M[Scoring: leaks, membership, utility]
+```
 
 ### Parameters
 
@@ -269,8 +277,6 @@ python dashboard.py --status results/my_run.status.json  # live progress, in a s
 python analyze_results.py --in results/my_run.jsonl --out charts/my_run
 ```
 
-Use a new `--out` file as shown. The default, `results/run_v2.jsonl`, is already complete, so the script would find nothing left to do. An interrupted run resumes when the same command is repeated. Generation pauses when the GPU reaches 71 °C and resumes at 64 °C.
-
 To rebuild the dataset from its pinned source version:
 
 ```bash
@@ -291,7 +297,6 @@ python generate_canaries.py
 | `ChatBot.py` | Early standalone chat demo, not part of the experiment (needs `ollama` and `gradio`) |
 | `data/processed/` | Indexed corpus, canaries, held-out articles, utility questions |
 | `results/run_v2.jsonl` | All 9,000 generations with their scores |
-| `assets/` | Pipeline diagram |
 | `charts/run_v2/` | Result charts and full summary |
 | `archive/` | Original scripts and the earlier two-document trial |
 
